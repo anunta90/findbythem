@@ -1,0 +1,26 @@
+import Link from "next/link";
+
+export default function HomePage() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-8">
+      <h1 className="text-4xl font-bold tracking-tight">findthem</h1>
+      <p className="max-w-xl text-center text-muted-foreground">
+        Multi-role professional-network CRM. Sign in to continue.
+      </p>
+      <div className="flex gap-3">
+        <Link
+          href="/login"
+          className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Sign in
+        </Link>
+        <Link
+          href="/signup"
+          className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-6 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          Sign up
+        </Link>
+      </div>
+    </main>
+  );
+}
