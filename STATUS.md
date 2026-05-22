@@ -2,18 +2,18 @@
 
 **Last touched:** 2026-05-22
 
-**Current state:** M3 closed out. Contacts CRUD verified end-to-end (signup → login → create/view), and multi-user RLS isolation confirmed in-browser: a freshly-signed-up second user sees an empty `/contacts` list and cannot read user 1's rows. RLS rewritten across three follow-up migrations:
-- `0003_fix_rls_auth_uid.sql` — swapped `current_setting('app.current_user')` → `auth.uid()` everywhere; middleware no longer calls `set_current_user`.
-- `0004_fix_admin_recursion.sql` — admin policies route through `SECURITY DEFINER public.is_admin()` to avoid 42P17 self-recursion.
-- `0005_user_id_default_auth_uid.sql` — `companies.user_id` / `contacts.user_id` / `contact_tags.user_id` default to `auth.uid()` so session inserts auto-stamp ownership.
+**Current state:** M4 (CSV import wizard) implemented. New route `/contacts/import` with a 4-step client wizard (upload → map → preview → commit). Reuses the existing `bulkImportContactsAction`. Entry points added: `/contacts` header, `/contacts` empty state, and `/dashboard`. Auto-mapping heuristic covers common synonyms (`firstname`/`first name`/`given name` → `first_name`, etc). Per-row validation via the existing `contactFormSchema`. Cap is 5,000 rows / 5 MB; no dedupe in v1.
 
-Also: `src/modules/contacts/schema.ts` now uses `z.string().datetime({ offset: true })` for timestamp columns (Supabase returns `+00:00` offsets, not `Z`). Typecheck clean, tests 3/3.
+Tests: 17/17 passing (added 14 new tests for parse, mapping, validate). `pnpm build` is green; `pnpm typecheck` is clean. Also fixed four pre-existing `any` annotations in `src/modules/contacts/repo.ts` that were blocking `pnpm build` lint.
 
-**Next action:** Start **M4 — CSV import wizard** (multi-step: upload → column-map → preview → commit) in a fresh chat opened inside this folder. Optionally decide first whether to backfill the missing Companies UI (see below) before M4 or after.
+**Not yet verified in-browser** — the wizard needs a real CSV upload to confirm the happy path end-to-end. M3's browser verification was multi-user RLS; M4's still pending.
+
+**Next action:** Open `/contacts/import` with a small test CSV (5–10 rows) and walk through upload → map → preview → commit. Confirm a contact-name like "John Doe" appears in `/contacts` afterward and is RLS-scoped to the importing user. Once that's confirmed, M4 is closed and M5 (Claude agent core) is next.
 
 **Blocked on / open questions:**
-- **Companies UI never shipped.** `src/modules/companies/` is empty and there's no `/companies` route, despite CLAUDE.md listing "M3 ✓ Contacts + Companies CRUD". The `companies` table exists (0002) and contacts reference it only as a free-text `company_name`. Either build the Companies module/UI or update CLAUDE.md to reflect actual scope.
+- **Companies UI never shipped** (carry-over from M3). `src/modules/companies/` is empty; CLAUDE.md still claims "M3 ✓ Contacts + Companies CRUD". Either build it or update CLAUDE.md.
 - `set_current_user` SQL function in 0001 is dead code — drop in a future cleanup migration.
-- 0003+0004+0005 are patches over 0001/0002. For any future fresh-DB bootstrap, consider folding them back into 0001/0002 so a clean install needs one pass, not four.
-- Signup currently leaves an orphaned `auth.users` row when the `profiles` admin insert fails (e.g., bad service role key). Consider deleting the just-created auth user in the error path so signup is atomic.
-- No admin user is seeded; `/admin/approvals` exists but is unreachable until someone is promoted via SQL.
+- 0003+0004+0005 are patches over 0001/0002; consider folding back for fresh-DB bootstraps.
+- Signup is not atomic — orphan `auth.users` row if `profiles` insert fails. Cleanup in error path.
+- No admin user is seeded; `/admin/approvals` unreachable until someone is promoted via SQL.
+- M4 v1 has no email-based dedupe — duplicate emails will be inserted as separate rows.

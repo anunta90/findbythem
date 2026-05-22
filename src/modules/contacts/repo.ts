@@ -9,7 +9,7 @@ export async function getCurrentUserCompanies(): Promise<Company[]> {
     .order("name");
 
   if (error) throw error;
-  return data.map((d: any) => companySchema.parse(d));
+  return data.map((d: unknown) => companySchema.parse(d));
 }
 
 export async function getCompanyById(id: string): Promise<Company | null> {
@@ -69,7 +69,7 @@ export async function getCurrentUserContacts(): Promise<Contact[]> {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  return data.map((d: any) => contactSchema.parse(d));
+  return data.map((d: unknown) => contactSchema.parse(d));
 }
 
 export async function getContactById(id: string): Promise<Contact | null> {
@@ -100,7 +100,7 @@ export async function searchContacts(query: string): Promise<Contact[]> {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  return data.map((d: any) => contactSchema.parse(d));
+  return data.map((d: unknown) => contactSchema.parse(d));
 }
 
 export async function createContact(
@@ -149,5 +149,5 @@ export async function bulkImportContacts(
     .select();
 
   if (error) throw error;
-  return data.map((d: any) => contactSchema.parse(d));
+  return data.map((d: unknown) => contactSchema.parse(d));
 }

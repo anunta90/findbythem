@@ -21,19 +21,27 @@ export default async function ContactsPage() {
             Manage your professional network and keep track of connections.
           </p>
         </div>
-        <Link href="/contacts/new">
-          <Button>+ New Contact</Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/contacts/import">
+            <Button variant="outline">Import CSV</Button>
+          </Link>
+          <Link href="/contacts/new">
+            <Button>+ New Contact</Button>
+          </Link>
+        </div>
       </div>
 
       {contacts.length === 0 ? (
         <div className="rounded-md border border-dashed p-8 text-center">
           <p className="text-sm text-muted-foreground">No contacts yet.</p>
-          <Link href="/contacts/new">
-            <Button variant="outline" className="mt-4">
-              Create your first contact
-            </Button>
-          </Link>
+          <div className="mt-4 flex justify-center gap-2">
+            <Link href="/contacts/new">
+              <Button variant="outline">Create your first contact</Button>
+            </Link>
+            <Link href="/contacts/import">
+              <Button variant="outline">Import CSV</Button>
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="overflow-hidden rounded-md border">
