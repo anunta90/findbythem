@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button";
 
 export const metadata = { title: "Contact · findthem" };
 
-export default async function ContactDetailPage({ params }: { params: { id: string } }) {
+export default async function ContactDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const profile = await getCurrentProfile();
   if (!profile) redirect("/login");
 
-  const contact = await getContactById(params.id);
+  const { id } = await params;
+  const contact = await getContactById(id);
   if (!contact) redirect("/contacts");
 
   return (

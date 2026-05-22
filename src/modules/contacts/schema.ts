@@ -10,8 +10,8 @@ export const companySchema = z.object({
   industry: z.string().optional().nullable(),
   website: z.string().url().optional().nullable(),
   bio: z.string().optional().nullable(),
-  created_at: z.string().datetime(),
-  updated_at: z.string().datetime(),
+  created_at: z.string().datetime({ offset: true }),
+  updated_at: z.string().datetime({ offset: true }),
 });
 
 export type Company = z.infer<typeof companySchema>;
@@ -40,9 +40,9 @@ export const contactSchema = z.object({
   tags: z.array(z.string()).optional().nullable(),
   priority: z.number().min(0).max(5).optional().nullable(),
   source: z.string().optional().nullable(),
-  created_at: z.string().datetime(),
-  updated_at: z.string().datetime(),
-  imported_at: z.string().datetime().optional().nullable(),
+  created_at: z.string().datetime({ offset: true }),
+  updated_at: z.string().datetime({ offset: true }),
+  imported_at: z.string().datetime({ offset: true }).optional().nullable(),
 });
 
 export type Contact = z.infer<typeof contactSchema>;

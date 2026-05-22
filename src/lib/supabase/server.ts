@@ -6,17 +6,8 @@ type CookieToSet = { name: string; value: string; options: CookieOptions };
 
 /**
  * Per-request Supabase client for Server Components and Server Actions.
- *
- * After acquiring the session, the caller (or middleware) should invoke
- * `set_current_user(uid)` so RLS policies that read
- * `current_setting('app.current_user')` resolve correctly. The server client
- * itself runs through PostgREST which doesn't share the GUC across queries,
- * so we instead rely on RLS policies that derive the user from the JWT.
- *
- * The migration in `db/migrations/0001_iam.sql` reads
- * `current_setting('app.current_user', true)::uuid` — this is set by the
- * `set_current_user` SQL function called in route handlers when we need a
- * tenant scope outside the normal `auth.uid()` path.
+ * RLS policies resolve tenancy via `auth.uid()`, which reads the JWT attached
+ * to each PostgREST request — no per-request session binding needed.
  */
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
