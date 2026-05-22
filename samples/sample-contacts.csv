@@ -1,0 +1,13 @@
+First Name,Last Name,Email,Phone,Company,Job Title,Industry,Location,LinkedIn,Website,Tags,Priority,Bio,Birthday
+Ada,Lovelace,ada@analyticalengine.io,+44 20 7946 0001,Analytical Engine Co,Founder,Computing,"London, UK",https://www.linkedin.com/in/adalovelace,https://analyticalengine.io,"founder,computing,historic",5,Pioneer of computing; interested in symbolic logic.,1815-12-10
+Grace,Hopper,grace.hopper@navy.mil,+1 202 555 0102,US Navy,Rear Admiral,Defense,"Washington, DC",https://www.linkedin.com/in/gracehopper,,"compilers,navy,mentor",5,Invented the first compiler; nanoseconds enthusiast.,1906-12-09
+Alan,Turing,alan@bletchley.uk,,Bletchley Park,Cryptanalyst,Cryptography,"Bletchley, UK",https://www.linkedin.com/in/alanturing,,"cryptography,ai,research",4,Foundational AI thinker.,1912-06-23
+Linus,Torvalds,linus@kernel.org,+1 503 555 0144,Linux Foundation,Creator,Open Source,"Portland, OR",https://www.linkedin.com/in/linustorvalds,https://kernel.org,"oss,kernel,git",4,Creator of Linux and Git.,1969-12-28
+Margaret,Hamilton,margaret@nasa.gov,,NASA,Software Lead,Aerospace,"Cambridge, MA",,,"aerospace,software,apollo",3,Led Apollo flight software.,1936-08-17
+Tim,Berners-Lee,tim@w3.org,,W3C,Director,Web,"Boston, MA",https://www.linkedin.com/in/timbl,https://www.w3.org,"web,standards,founder",5,Invented the World Wide Web.,1955-06-08
+Katherine,Johnson,,,NASA,Mathematician,Aerospace,"Hampton, VA",,,"aerospace,math",3,Trajectory calculations for Apollo missions.,1918-08-26
+Donald,Knuth,knuth@stanford.edu,+1 650 555 0173,Stanford,Professor,Academia,"Stanford, CA",,https://www-cs-faculty.stanford.edu/~knuth/,"academia,algorithms,tex",4,Author of The Art of Computer Programming.,1938-01-10
+Barbara,Liskov,liskov@mit.edu,,MIT,Professor,Academia,"Cambridge, MA",,,"academia,oop,research",3,Liskov substitution principle.,1939-11-07
+Vint,Cerf,vint@google.com,+1 650 555 0188,Google,Chief Internet Evangelist,Internet,"Mountain View, CA",https://www.linkedin.com/in/vintcerf,,"internet,tcpip,founder",4,Co-designer of TCP/IP.,1943-06-23
+Radia,Perlman,radia@dell.com,,Dell,Fellow,Networking,"Redmond, WA",,,"networking,protocols",3,Mother of the Internet (spanning tree).,1951-12-01
+Bjarne,Stroustrup,bjarne@morganstanley.com,,Morgan Stanley,MD,Finance,"New York, NY",,https://www.stroustrup.com,"cpp,languages",3,Creator of C++.,1950-12-30
